@@ -30,7 +30,7 @@ Dans **Virtual Network Editor** :
 | FSBMPC001  | VMnet2    |    —      |
 
 ![VM Settings Adapters](screenshots/01-vmnet2-initial.png)
-![VM Settings Adapters](screenshots/02-vmnet3-initial..png)
+![VM Settings Adapters](screenshots/02-vmnet3-initial.png)
 ![VM Settings Adapters](screenshots/03-client-adapter.png)
 
 ### 3. Adresses MAC relevées
