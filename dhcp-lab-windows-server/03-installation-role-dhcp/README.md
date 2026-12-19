@@ -43,12 +43,7 @@ Cette étape concerne uniquement un environnement de domaine Active Directory.
 
 ## 4. Vérifications
 
-Dans PowerShell lancé en tant qu'administrateur, exécuter :
-
-```powershell
-Get-WindowsFeature DHCP
-Get-LocalGroup -Name "*DHCP*"
-```
+Ouvrez Gestion de l'ordinateur (Computer Management), naviguez jusqu'à Utilisateurs et groupes locaux > Groupes (Local Users and Groups > Groups), puis créez les groupes DHCP Administrators et DHCP Users.
 
 Vérifier que le rôle DHCP est installé et que les groupes `DHCP Administrators` et `DHCP Users` existent.
 
@@ -64,15 +59,5 @@ Vérifier que le rôle DHCP est installé et que les groupes `DHCP Administrator
 
 ![Console DHCP du serveur srv-fsbm01 sans étendue configurée](screenshots/dhcp-console-empty.png)
 
-## 6. Checklist de cette phase
-
-- [ ] Installer le rôle DHCP.
-- [ ] Terminer l'assistant de configuration post-installation.
-- [ ] Vérifier les groupes `DHCP Administrators` et `DHCP Users`.
-- [ ] Autoriser le serveur dans Active Directory si le lab est en domaine.
-- [ ] Vérifier le rôle avec `Get-WindowsFeature DHCP`.
-- [ ] Vérifier les groupes avec `Get-LocalGroup -Name "*DHCP*"`.
-- [ ] Confirmer qu'aucune étendue n'est présente sous IPv4.
-- [ ] Ajouter les deux captures dans `screenshots/`.
 
 
