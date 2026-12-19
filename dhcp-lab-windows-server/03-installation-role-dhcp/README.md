@@ -1,6 +1,6 @@
-# Installation et configuration initiale du rôle DHCP
+# Partie 3 — Installation du rôle DHCP
 
-## 1. Installer le rôle DHCP via Server Manager
+## 1. Installation du rôle DHCP via Server Manager
 
 L'installation du rôle DHCP se fait depuis l'assistant d'ajout de rôles et de fonctionnalités.
 
@@ -11,35 +11,39 @@ L'installation du rôle DHCP se fait depuis l'assistant d'ajout de rôles et de 
 5. Ajouter les fonctionnalités requises si elles sont proposées.
 6. Cliquer sur **Next (Suivant)**, puis sur **Install (Installer)**.
 
-## 2. Terminer la configuration post-installation DHCP
+### Capture — Sélection du rôle DHCP
 
-Après l'installation, l'assistant de configuration post-installation permet notamment de créer les groupes de sécurité DHCP.
+![Serveur DHCP sélectionné dans l'assistant Add Roles and Features](screenshots/add-roles-dhcp.png)
 
-1. Dans la fenêtre de résultats de l'installation, cliquer sur **Complete DHCP configuration (Terminer la configuration DHCP)**.
-2. Dans l'assistant **DHCP Post-Install Configuration Wizard**, cliquer sur **Next (Suivant)**.
-3. L'assistant crée les groupes de sécurité :
+## 2. Configuration post-installation et groupes de sécurité
+
+À la fin de l'installation, dans la fenêtre de résultats, cliquer sur **Complete DHCP configuration (Terminer la configuration DHCP)**.
+
+Dans l'assistant **DHCP Post-Install Configuration Wizard** :
+
+1. Cliquer sur **Next (Suivant)**.
+2. Laisser l'assistant créer les groupes de sécurité :
    - `DHCP Administrators`
    - `DHCP Users`
-4. Si le serveur appartient à un domaine Active Directory, suivre l'assistant pour autoriser le serveur DHCP dans Active Directory.
-5. Terminer l'assistant.
+3. Si le serveur appartient à un domaine Active Directory, suivre l'assistant pour autoriser le serveur DHCP.
+4. Terminer l'assistant.
 
-Si la fenêtre de résultats a été fermée, retourner dans **Server Manager** et utiliser la notification de configuration post-déploiement pour relancer l'assistant.
+Si la fenêtre de résultats a été fermée, relancer la configuration depuis la notification post-déploiement dans **Server Manager**.
 
-## 3. Autoriser le serveur DHCP dans Active Directory (en environnement de domaine)
+## 3. Autorisation dans Active Directory
 
-L'autorisation est nécessaire lorsque le serveur DHCP fonctionne dans un domaine Active Directory. Elle permet d'éviter l'utilisation de serveurs DHCP non autorisés.
+Cette étape concerne uniquement un environnement de domaine Active Directory.
 
 1. Ouvrir la console DHCP avec `dhcpmgmt.msc`.
-2. Dans l'arborescence, faire un clic droit sur le nom du serveur DHCP.
+2. Faire un clic droit sur le nom du serveur DHCP.
 3. Sélectionner **Authorize (Autoriser)**.
-4. Actualiser la console.
-5. Vérifier que le serveur apparaît comme autorisé.
+4. Actualiser la console et vérifier l'état du serveur.
 
-**Remarque :** dans un environnement en groupe de travail (workgroup), sans domaine Active Directory, cette étape n'est pas nécessaire.
+**Remarque :** dans un lab en groupe de travail (workgroup), sans domaine Active Directory, l'autorisation n'est pas nécessaire.
 
-## 4. Vérifier l'installation et les groupes
+## 4. Vérifications
 
-Ouvrir PowerShell en tant qu'administrateur et exécuter les commandes suivantes :
+Dans PowerShell lancé en tant qu'administrateur, exécuter :
 
 ```powershell
 Get-WindowsFeature DHCP
@@ -48,28 +52,27 @@ Get-LocalGroup -Name "*DHCP*"
 
 Vérifier que le rôle DHCP est installé et que les groupes `DHCP Administrators` et `DHCP Users` existent.
 
-## 5. Vérifier la console DHCP
+## 5. Vérification de la console DHCP
 
-1. Ouvrir la console DHCP avec `dhcpmgmt.msc`.
+1. Ouvrir `dhcpmgmt.msc`.
 2. Développer le serveur `srv-fsbm01`.
-3. Développer **IPv4**.
+3. Ouvrir **IPv4**.
 
-À cette étape du lab, la console IPv4 doit être vide : aucune étendue DHCP ne doit encore être créée.
+À ce stade, aucune étendue DHCP ne doit être créée.
 
-## 6. Captures d'écran à fournir
+### Capture — Console DHCP sans étendue configurée
 
-Enregistrer les deux captures suivantes dans le dossier prévu pour les preuves du lab :
+![Console DHCP du serveur srv-fsbm01 sans étendue configurée](screenshots/dhcp-console-empty.png)
 
-- `add-roles-dhcp.png` : page de l'assistant où la case **DHCP Server (Serveur DHCP)** est cochée.
-- `dhcp-console-empty.png` : console DHCP affichant `srv-fsbm01 > IPv4`, sans étendue configurée.
+## 6. Checklist de cette phase
 
-## 7. Checklist de cette phase
-
-- [ ] Installer le rôle DHCP via Server Manager ou PowerShell.
+- [ ] Installer le rôle DHCP.
 - [ ] Terminer l'assistant de configuration post-installation.
-- [ ] Vérifier la présence des groupes `DHCP Administrators` et `DHCP Users`.
+- [ ] Vérifier les groupes `DHCP Administrators` et `DHCP Users`.
 - [ ] Autoriser le serveur dans Active Directory si le lab est en domaine.
-- [ ] Vérifier l'installation avec `Get-WindowsFeature DHCP`.
+- [ ] Vérifier le rôle avec `Get-WindowsFeature DHCP`.
 - [ ] Vérifier les groupes avec `Get-LocalGroup -Name "*DHCP*"`.
-- [ ] Ouvrir `dhcpmgmt.msc` et confirmer que `srv-fsbm01 > IPv4` ne contient aucune étendue.
-- [ ] Ajouter les deux captures d'écran demandées.
+- [ ] Confirmer qu'aucune étendue n'est présente sous IPv4.
+- [ ] Ajouter les deux captures dans `screenshots/`.
+
+
