@@ -1,10 +1,10 @@
 # Partie 1 – Préparation de l'environnement VMware
 
-## 🎯 Objectif
+##  Objectif
 
 Créer 2 réseaux virtuels isolés (Host-only) sans DHCP VMware, et affecter les cartes réseau aux bonnes machines virtuelles (VM).
 
-## 🛠️ Étapes
+##  Étapes
 
 ### 1. Création des réseaux VMnet2 et VMnet3
 
@@ -43,11 +43,6 @@ Dans **Virtual Network Editor** :
 
 ![MAC Addresses](screenshots/Les-MAC-3-cartes.png)
 
-## 🧠 Ce que j'ai compris
-
-- Le DHCP intégré de VMware doit être **désactivé**, sinon il répond à la place de notre serveur Windows.
-- Host-only = réseau isolé, sans NAT vers Internet : parfait pour un laboratoire.
-- Les adresses MAC servent à identifier les cartes réseau et pourront être utilisées plus tard pour créer des réservations DHCP.
 
 ## 📸 Captures d'écran obligatoire
 
