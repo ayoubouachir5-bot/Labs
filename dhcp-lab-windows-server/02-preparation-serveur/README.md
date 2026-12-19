@@ -1,6 +1,6 @@
 # Partie 2 – Préparation du serveur
 
-## 🎯 Objectif
+##  Objectif
 
 Préparer le serveur Windows Server 2019 avant l'installation du rôle DHCP.
 
@@ -59,7 +59,7 @@ Configuration :
 - Masque : `255.255.255.0`
 - Préfixe : `/24`
 
-![Configuration IP LAN-ADMIN](screenshots/IP%20address%20Lan%20Ad.png)
+![Configuration IP LAN-ADMIN](screenshots/IP%20address%20Lan%20Admin.png)
 
 **LAN-ETUD :**
 
@@ -117,17 +117,3 @@ Le serveur possède maintenant deux interfaces réseau configurées avec des adr
 
 ![Vérification de la configuration](screenshots/VERIFIER-CONFIGURATION.png)
 
-## 🧠 Ce que j'ai compris
-
-- Un serveur DHCP doit disposer d'adresses IP statiques sur les interfaces réseau utilisées pour distribuer les adresses IP.
-- Chaque carte réseau est connectée à un réseau virtuel différent.
-- Le renommage des interfaces facilite leur identification et leur administration.
-- L'adresse MAC permet d'identifier chaque carte réseau et peut être utilisée pour créer des réservations DHCP.
-- L'adresse `127.0.0.1` représente l'adresse locale du serveur (Loopback).
-- Le protocole ICMPv4 permet de tester la connectivité réseau avec la commande Ping.
-
-## ✅ Conclusion
-
-La préparation du serveur est effectuée. Les deux interfaces réseau sont configurées avec leurs adresses IP statiques respectives.
-
-Le serveur est prêt pour la prochaine étape : l'installation et la configuration du rôle DHCP.
